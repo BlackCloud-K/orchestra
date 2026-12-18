@@ -1656,7 +1656,7 @@ console:
 
 **刷新合并与成员全文（T-191、T-192）。** 前端 `refreshSidebarAndActive` 单飞：进行中再来的事件只置一个标记，结束后补跑恰好一轮。`consoleApi.onServiceReachable` 在任何 HTTP 应答时通知控制器，事件流每收到一条数据也算可达，此时只清除网络错误横幅（`bannerFromNetwork`）。全局事件流仍从 `after=0` 开始。驱动方面，member mode 下一轮文本为本轮全部文字块按序以空行连接：Claude 用 `_ActiveTurn.run_blocks`，每次追加开始时重置，被暂存的较早运行保留其全文（`earlier_text`）；Codex 用 `_SessionState.messages` 记录每条完成的 `agentMessage`。非 member mode（委派）不变：Claude 用 `result.result`，Codex 用最后一条消息。
 
-**发布构建（T-193、T-194）。** 发行名 `orchestra-agents`，版本 `0.1.0b1`，`__init__.py` 按此名读元数据。`ci.yml` 增加前端任务（`npm ci`、`vue-tsc`、vitest、`vite build`）；`release.yml` 在 `v*` 标签上构建前端、`uv build`，核对标签与 wheel 版本一致且 wheel 含 Console，再用 `gh release create` 发布（带 a/b/rc 后缀时为预发布），只有发布任务有写权限。sdist 不含 `tests/`、`scripts/`。`scripts/export_public.py` 只复制已跟踪文件，排除清单写在脚本里；隐私扫描在运行时读取家目录、仓库位置和 git 身份，脚本本身不含个人信息；断链报错，指向私有文件的链接改为纯文字；通过后 `git init` 并暂存，不提交。live 测试用的 MCP 回声服务移到 `tests/live/`。README 英文为主，另有 `README.zh-CN.md`，截图在 `docs/images/`。
+**发布构建（T-193、T-194）。** 发行名 `orchestra-agents`，版本 `0.1.0b1`，`__init__.py` 按此名读元数据。`ci.yml` 增加前端任务（`npm ci`、`vue-tsc`、vitest、`vite build`），全量检查的时限为 40 分钟（GitHub 的 Windows 机器比本机慢，原来的 15 分钟会在测试中途中断）；`release.yml` 在 `v*` 标签上构建前端、`uv build`，核对标签与 wheel 版本一致且 wheel 含 Console，再用 `gh release create` 发布（带 a/b/rc 后缀时为预发布），只有发布任务有写权限。sdist 不含 `tests/`、`scripts/`。`scripts/export_public.py` 只复制已跟踪文件，排除清单写在脚本里；隐私扫描在运行时读取家目录、仓库位置和 git 身份，脚本本身不含个人信息；断链报错，指向私有文件的链接改为纯文字；通过后 `git init` 并暂存，不提交。live 测试用的 MCP 回声服务移到 `tests/live/`。README 英文为主，另有 `README.zh-CN.md`，截图在 `docs/images/`。
 
 **成员记录里的名字（T-195）。** `delivery.author_label(author, names)` 与 `history.py` 共用：成员写成 `显示名（编号）`，用户与 Orchestra 不变，未知编号只写编号。`TurnRunner` 每次投递用 `member_names` 从会话全部成员（含已移除）构造名字表，传给 `DeliveryBuilder`（端口新增可选参数 `names`）和 `render_history`。
 
