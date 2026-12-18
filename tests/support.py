@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+import re
 from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
@@ -361,6 +362,12 @@ def dump_yaml(path: Path, data: dict[str, Any]) -> None:
     """Write ``data`` as UTF-8 LF YAML (JSON-formatted YAML 1.2) to ``path``."""
     text = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
     path.write_text(text, encoding="utf-8", newline="\n")
+
+
+def plain(text: str) -> str:
+    """``text`` without colour codes. On GitHub Actions typer colours help output even when it is
+    captured, and the codes split option names such as ``--format``."""
+    return re.sub(r"\x1b\[[0-9;]*m", "", text)
 
 
 async def poll_until(predicate: Callable[[], bool], limit: float = 20.0) -> None:

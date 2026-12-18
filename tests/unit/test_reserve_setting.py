@@ -33,7 +33,7 @@ from orchestra.schemas.payloads import (
     typed_draft,
 )
 
-from support import KERNEL, TOKEN, Run, task_spec
+from support import KERNEL, TOKEN, Run, plain, task_spec
 
 PORT = 51298
 BASE = f"http://127.0.0.1:{PORT}/api/v1"
@@ -211,7 +211,8 @@ def test_client_and_cli_reserve() -> None:
     assert b'"five_hour":5.0' in calls[1][2] and b'"weekly":6.0' in calls[1][2]
 
     res = CliRunner().invoke(cli_app, ["reserve", "--help"])
-    assert res.exit_code == 0 and "--five-hour" in res.output and "--weekly" in res.output
+    text = plain(res.output)
+    assert res.exit_code == 0 and "--five-hour" in text and "--weekly" in text
     assert CliRunner().invoke(cli_app, ["reserve", "--weekly", "80"]).exit_code != 0
 
 

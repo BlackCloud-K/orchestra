@@ -35,7 +35,7 @@ from orchestra.schemas.payloads import (
 )
 from orchestra.schemas.spec import TaskKind
 
-from support import KERNEL, TOKEN, TS, Run, checks, mission_spec, report, task_spec
+from support import KERNEL, TOKEN, TS, Run, checks, mission_spec, plain, report, task_spec
 
 PORT = 51235
 BASE = f"http://127.0.0.1:{PORT}/api/v1"
@@ -237,4 +237,5 @@ def test_cli_stats_tasks_json_and_csv(monkeypatch: pytest.MonkeyPatch, tmp_path:
 
 def test_cli_stats_help_names_the_options() -> None:
     res = runner.invoke(app, ["stats", "tasks", "--help"])
-    assert res.exit_code == 0 and "--format" in res.output and "--mission" in res.output
+    text = plain(res.output)
+    assert res.exit_code == 0 and "--format" in text and "--mission" in text
