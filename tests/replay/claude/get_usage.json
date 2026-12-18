@@ -1,0 +1,30 @@
+{
+  "type": "control_response",
+  "response": {
+    "subtype": "success",
+    "request_id": "$REQ",
+    "response": {
+      "session": {
+        "total_cost_usd": 0,
+        "total_duration_ms": 464
+      },
+      "subscription_type": "pro",
+      "rate_limits_available": true,
+      "rate_limits": {
+        "five_hour": {
+          "utilization": 72,
+          "utilization_precise": 71.9,
+          "resets_at": "2026-12-08T03:20:00.247604+00:00",
+          "limit_dollars": null
+        },
+        "seven_day": {
+          "utilization": 48,
+          "utilization_precise": 47.7,
+          "resets_at": "2026-12-09T04:00:00.247624+00:00",
+          "limit_dollars": null
+        },
+        "seven_day_opus": null
+      }
+    }
+  }
+}

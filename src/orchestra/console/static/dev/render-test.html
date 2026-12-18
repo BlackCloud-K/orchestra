@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>Orchestra Render Pipeline Self-Test</title>
+  <link rel="stylesheet" href="/vendor/highlight/github.min.css">
+  <link rel="stylesheet" href="/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/vendor/texmath.css">
+  <link rel="stylesheet" href="/render.css">
+  <style>
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 16px;
+      color: #1f2328;
+    }
+    .summary {
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+    .summary.pass { background: #dafbe1; color: #116329; }
+    .summary.fail { background: #ffebe9; color: #82071e; }
+    .case {
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      padding: 12px 16px;
+    }
+    .case-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .badge {
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+    }
+    .badge.pass { background: #dafbe1; color: #116329; }
+    .badge.fail { background: #ffebe9; color: #82071e; }
+    .preview {
+      border-top: 1px solid #eaeef2;
+      padding-top: 8px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Orchestra Render Pipeline Test</h1>
+  <div id="summary" class="summary">Running...</div>
+  <div id="results"></div>
+
+  <script src="/vendor/markdown-it.min.js"></script>
+  <script src="/vendor/highlight/highlight.min.js"></script>
+  <script src="/vendor/katex/katex.min.js"></script>
+  <script src="/vendor/texmath.js"></script>
+  <script src="/vendor/purify.min.js"></script>
+
+  <script type="module">
+    import { renderMarkdown, hydrateImages } from "../render.js";
+
+    window.__xssTriggered = false;
+    window.alert = () => {
+      window.__xssTriggered = true;
+    };
+
+    // Tiny 1x1 PNG blob for hydrateImages verification
+    const PNG_BYTES = new Uint8Array([
+      137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82,
+      0, 0, 0, 1, 0, 0, 0, 1, 8, 6, 0, 0, 0, 31, 21, 196, 137, 0, 0,
+      0, 13, 73, 68, 65, 84, 120, 156, 99, 96, 0, 2, 0, 0, 5, 0, 1,
+      13, 10, 45, 180, 0, 0, 0, 0, 73, 69, 78, 68, 174, 66, 96, 130,
+    ]);
+
+    const cases = [
+      {
+        name: "Table rendering",
+        input: "| Col A | Col B |\n| --- | --- |\n| 1 | 2 |",
+        check: (html, el) => Boolean(el.querySelector("table th") && el.querySelector("table td")),
+      },
+      {
+        name: "Code block syntax highlighting (python)",
+        input: "```python\ndef hello(name: str) -> str:\n    return f'hi {name}'\n```",
+        check: (html, el) => Boolean(el.querySelector("pre.hljs code.language-python .hljs-keyword")),
+      },
+      {
+        name: "Inline and block KaTeX math",
+        input: "Inline $E = mc^2$ and block:\n\n$$\\frac{a}{b} = c$$",
+        check: (html, el) =>
+          el.querySelectorAll(".katex").length >= 2 && Boolean(el.querySelector(".katex-display")),
+      },
+      {
+        name: "Sanitize raw <script> tag",
+        input: "<script>alert(1)<\/script>",
+        check: (html, el) => !el.querySelector("script") && !window.__xssTriggered,
+      },
+      {
+        name: "Sanitize <img src=x onerror=alert(1)>",
+        input: "<img src=x onerror=alert(1)>",
+        // The escaped text may contain the word; what matters is that no element has a handler.
+        check: (html, el) => !el.querySelector("img") && ![...el.querySelectorAll("*")].some((n) => [...n.attributes].some((a) => a.name.startsWith("on"))) && !window.__xssTriggered,
+      },
+      {
+        name: "Sanitize javascript: link",
+        input: "[x](javascript:alert(1))",
+        check: (html, el) => {
+          const a = el.querySelector("a");
+          return (!a || !String(a.getAttribute("href") || "").toLowerCase().startsWith("javascript:")) && !window.__xssTriggered;
+        },
+      },
+      {
+        name: "External link has target=_blank and rel=noopener noreferrer",
+        input: "[example](https://example.com)",
+        check: (_html, el) => {
+          const a = el.querySelector("a");
+          return Boolean(a && a.getAttribute("target") === "_blank" && a.getAttribute("rel") === "noopener noreferrer");
+        },
+      },
+      {
+        name: "Accept relative .orchestra/uploads/a.png without src before hydration",
+        input: "![diagram](.orchestra/uploads/a.png)",
+        check: (_html, el) => {
+          const img = el.querySelector("img");
+          return Boolean(
+            img &&
+            img.getAttribute("data-orchestra-src") === ".orchestra/uploads/a.png" &&
+            !img.hasAttribute("src")
+          );
+        },
+        afterHydrate: (el) => {
+          const img = el.querySelector("img");
+          return Boolean(img && String(img.getAttribute("src") || "").startsWith("blob:"));
+        },
+      },
+      {
+        name: "Reject ../secret.png",
+        input: "![secret](../secret.png)",
+        check: (_html, el) => !el.querySelector("img") && Boolean(el.querySelector(".orchestra-rejected-image")),
+      },
+      {
+        name: "Reject Windows absolute path C:\\x.png",
+        input: "![win](C:\\x.png)",
+        check: (_html, el) => !el.querySelector("img") && Boolean(el.querySelector(".orchestra-rejected-image")),
+      },
+      {
+        name: "Reject https://example.com/a.png",
+        input: "![remote](https://example.com/a.png)",
+        check: (_html, el) => !el.querySelector("img") && Boolean(el.querySelector(".orchestra-rejected-image")),
+      },
+      {
+        name: "Reject data: image",
+        input: "![data](data:image/png;base64,iVBORw0KGgo=)",
+        check: (_html, el) => !el.querySelector("img") && Boolean(el.querySelector(".orchestra-rejected-image")),
+      },
+    ];
+
+    const resultsEl = document.getElementById("results");
+    const summaryEl = document.getElementById("summary");
+    let passed = 0;
+
+    for (const tc of cases) {
+      const card = document.createElement("div");
+      card.className = "case";
+
+      const preview = document.createElement("div");
+      preview.className = "preview orchestra-markdown";
+
+      let ok = false;
+      try {
+        const html = renderMarkdown(tc.input);
+        preview.innerHTML = html;
+        ok = Boolean(tc.check(html, preview));
+        if (ok && tc.afterHydrate) {
+          await hydrateImages(preview, async () => new Blob([PNG_BYTES], { type: "image/png" }));
+          ok = Boolean(tc.afterHydrate(preview));
+        }
+      } catch (err) {
+        console.error(tc.name, err);
+        ok = false;
+      }
+
+      if (ok) passed += 1;
+
+      const header = document.createElement("div");
+      header.className = "case-header";
+      const title = document.createElement("span");
+      title.textContent = tc.name;
+      const badge = document.createElement("span");
+      badge.className = `badge ${ok ? "pass" : "fail"}`;
+      badge.textContent = ok ? "PASS" : "FAIL";
+      header.append(title, badge);
+      card.appendChild(header);
+      card.appendChild(preview);
+      resultsEl.appendChild(card);
+    }
+
+    summaryEl.textContent = `${passed} / ${cases.length} cases passed`;
+    summaryEl.className = `summary ${passed === cases.length ? "pass" : "fail"}`;
+  </script>
+</body>
+</html>

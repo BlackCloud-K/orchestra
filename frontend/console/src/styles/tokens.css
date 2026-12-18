@@ -1,0 +1,125 @@
+/* Console V2 Theme Tokens: Warm Paper (暖纸, default) & Porcelain (白瓷)
+ * Layout stays identical across themes; only CSS variables change.
+ */
+
+:root,
+[data-console-theme="warm"] {
+  --w: 246px;
+  --column: 795px;
+  --bg: #fcfbf8;
+  --surface: #ffffff;
+  --context-bg: #f6f5f1;
+  --nav: #202630;
+  --ink: #272925;
+  --sub: #70736f;
+  --ni: #e8ecf3;
+  --nsub: #a3abba;
+  --nline: #383f4d;
+  --hvr: #2b3340;
+  --sel: #354354;
+  --seltxt: #ffffff;
+  --line: #e9e7df;
+  --tint: #e6eee9;
+  --accent: #266753;
+  --accent-hover: #1e5443;
+  --bubble: #eceee7;
+  --chip-bg: #f5f5f1;
+  --chip-ink: #343846;
+  --fold-bg: #ecece6;
+  --fold-ink: #3d4946;
+  --composer-border: #dbdcd4;
+  --composer-shadow: 0 4px 12px rgba(41, 40, 26, 0.04);
+  --brand-ink: #ffffff;
+  --mark-ink: #95d9bf;
+  --new-bg: #f0f4f9;
+  --new-ink: #222935;
+  --new-shortcut-ink: #626c7a;
+  --new-shortcut-border: #d6dce4;
+  --dot-live: #2eb596;
+  --dot-nav-sel: #97d6bd;
+  --live-ink: #277a61;
+  --question-radius: 18px 18px 4px 18px;
+  --composer-radius: 13px;
+  --chip-radius: 7px;
+  --send-radius: 9px;
+
+  /* Status & member colors */
+  --st-running: #266753;
+  --st-warn: #b86e14;
+  --st-warn-bg: #fdf4e7;
+  --st-danger: #c63d3d;
+  --st-danger-bg: #fdecec;
+  --st-ok: #257a55;
+  --st-ok-bg: #e7f5ee;
+  --st-idle: #70736f;
+  --st-idle-bg: #f0efe9;
+
+  --cl-fg: #c46237;
+  --cl-bg: #fff0e8;
+  --cx-fg: #167d67;
+  --cx-bg: #e2f5ee;
+  --ge-fg: #4e6bd3;
+  --ge-bg: #e9efff;
+
+  /* Code / markdown overrides */
+  --code-bg: #f5f4ee;
+  --code-fg: #272925;
+  --border-color: #e2dfd5;
+  --inline-code-bg: rgba(112, 115, 111, 0.13);
+}
+
+[data-console-theme="porcelain"] {
+  --w: 258px;
+  --column: 812px;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --context-bg: #ffffff;
+  --nav: #f6f7fa;
+  --ink: #1d2231;
+  --sub: #6c7384;
+  --ni: #3e4453;
+  --nsub: #757c8b;
+  --nline: #e6e8ee;
+  --hvr: #eceef4;
+  --sel: #e5e9ff;
+  --seltxt: #3443ba;
+  --line: #e9ebef;
+  --tint: #eef0ff;
+  --accent: #4452cf;
+  --accent-hover: #3643b8;
+  --bubble: #f1f3ff;
+  --chip-bg: #f5f6f8;
+  --chip-ink: #343846;
+  --fold-bg: #f6f7fa;
+  --fold-ink: #3e4453;
+  --composer-border: #d7dbe5;
+  --composer-shadow: 0 5px 22px rgba(36, 48, 81, 0.04), 0 2px 4px rgba(35, 51, 84, 0.02);
+  --brand-ink: #181f36;
+  --mark-ink: #4452cf;
+  --new-bg: #4452cf;
+  --new-ink: #ffffff;
+  --new-shortcut-ink: rgba(255, 255, 255, 0.88);
+  --new-shortcut-border: rgba(255, 255, 255, 0.32);
+  --dot-live: #2eb596;
+  --dot-nav-sel: #4452cf;
+  --live-ink: #4669bd;
+  --question-radius: 20px 20px 5px 20px;
+  --composer-radius: 19px;
+  --chip-radius: 20px;
+  --send-radius: 12px;
+
+  --st-running: #4452cf;
+  --st-warn: #b86e14;
+  --st-warn-bg: #fef6e9;
+  --st-danger: #c63d3d;
+  --st-danger-bg: #fdeeee;
+  --st-ok: #1d7a59;
+  --st-ok-bg: #e7f6ef;
+  --st-idle: #6c7384;
+  --st-idle-bg: #f1f3f7;
+
+  --code-bg: #f6f8fa;
+  --code-fg: #1f2328;
+  --border-color: #d0d7de;
+  --inline-code-bg: rgba(175, 184, 193, 0.2);
+}

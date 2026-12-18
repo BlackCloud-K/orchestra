@@ -1,0 +1,15 @@
+{
+  "name": "orchestra",
+  "version": "0.1.0",
+  "description": "Orchestra multi-CLI commander, worker, and advisor plugin bundle.",
+  "skills": [
+    "orchestra-commander",
+    "orchestra-worker",
+    "orchestra-advisor"
+  ],
+  "mcp": "mcp/orchestra.json",
+  "templates": {
+    "agents": "templates/AGENTS.md",
+    "claude": "templates/CLAUDE.md"
+  }
+}

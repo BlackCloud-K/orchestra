@@ -1,0 +1,109 @@
+name: release
+
+# Pushing a tag such as v0.1.0b1 builds the Console front end, then the wheel and sdist, checks
+# that the wheel really contains the Console, and publishes a GitHub Release with both files.
+# The Console build output is not in git, so users must install the wheel from the Release.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/console/package-lock.json
+      - name: Build the Console front end
+        working-directory: frontend/console
+        run: |
+          npm ci --no-audit --no-fund
+          npx vue-tsc --noEmit
+          npx vite build
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+      - name: Build wheel and sdist
+        run: uv build
+      - name: Verify the build
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          python - <<'PY'
+          import glob, os, posixpath, re, sys, zipfile
+          from pathlib import Path
+
+          tag = os.environ["TAG"]
+          wheels = glob.glob("dist/*.whl")
+          if len(wheels) != 1:
+              sys.exit(f"expected exactly one wheel in dist/, found {wheels}")
+          name = os.path.basename(wheels[0])
+          if not name.startswith("orchestra_agents-"):
+              sys.exit(f"unexpected wheel name {name}")
+          version = name.split("-")[1]
+          if tag != f"v{version}":
+              sys.exit(f"tag {tag} does not match the wheel version {version}")
+          with zipfile.ZipFile(wheels[0]) as z:
+              names = set(z.namelist())
+              entry = "orchestra/console/static/v2/app.html"
+              if entry not in names:
+                  sys.exit(f"wheel is missing {entry}")
+              html = z.read(entry).decode("utf-8")
+          # Every built or vendored Console file must be in the wheel.
+          static = Path("src/orchestra/console/static")
+          on_disk = {p.relative_to("src").as_posix() for p in static.rglob("*") if p.is_file()}
+          lost = sorted(on_disk - names)
+          if lost:
+              sys.exit(f"wheel is missing {len(lost)} Console file(s): {lost[:10]}")
+          # Every asset app.html refers to must be local, relative and present in the wheel.
+          local = 0
+          for ref in re.findall(r'(?:src|href)\s*=\s*"([^"]+)"', html):
+              ref = ref.strip()
+              if not ref or ref.startswith("#") or ref.lower().startswith("data:"):
+                  continue
+              if re.match(r"(?i)(https?:|//)", ref):
+                  sys.exit(f"app.html refers to the external URL {ref}")
+              if ref.startswith("/"):
+                  sys.exit(f"app.html uses the root-absolute path {ref}; Vite base './' is required")
+              path = posixpath.normpath(posixpath.join(posixpath.dirname(entry), re.split(r"[?#]", ref)[0]))
+              if path not in names:
+                  sys.exit(f"app.html refers to {ref}, which is not in the wheel")
+              local += 1
+          if local == 0:
+              sys.exit("app.html refers to no local assets")
+          print(f"OK: {name} holds the Console ({len(on_disk)} files, {local} references checked)")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: dist
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: dist
+          path: dist
+      - name: Create the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          flags=""
+          case "$TAG" in
+            *a[0-9]*|*b[0-9]*|*rc[0-9]*|*dev[0-9]*) flags="--prerelease" ;;
+          esac
+          gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --title "Orchestra $TAG" \
+            --generate-notes $flags

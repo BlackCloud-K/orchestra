@@ -1,0 +1,72 @@
+{
+ "source": "Written from the official schema (ErrorNotification / TurnError / CodexErrorInfo, codex-cli 0.174.0); NOT recorded from a real failure, so message texts are illustrative.",
+ "usage_limit": {
+  "method": "error",
+  "params": {
+   "threadId": "thread-0001",
+   "turnId": "turn-0001",
+   "willRetry": false,
+   "error": {
+    "message": "You've hit your usage limit. Try again later.",
+    "codexErrorInfo": "usageLimitExceeded",
+    "additionalDetails": null
+   }
+  }
+ },
+ "overloaded": {
+  "method": "error",
+  "params": {
+   "threadId": "thread-0001",
+   "turnId": "turn-0001",
+   "willRetry": false,
+   "error": {
+    "message": "Selected model is at capacity.",
+    "codexErrorInfo": "serverOverloaded"
+   }
+  }
+ },
+ "connection": {
+  "method": "error",
+  "params": {
+   "threadId": "thread-0001",
+   "turnId": "turn-0001",
+   "willRetry": false,
+   "error": {
+    "message": "stream disconnected",
+    "codexErrorInfo": {
+     "responseStreamDisconnected": {
+      "httpStatusCode": null
+     }
+    }
+   }
+  }
+ },
+ "unauthorized": {
+  "method": "error",
+  "params": {
+   "threadId": "thread-0001",
+   "turnId": "turn-0001",
+   "willRetry": false,
+   "error": {
+    "message": "Your access token could not be refreshed.",
+    "codexErrorInfo": "unauthorized"
+   }
+  }
+ },
+ "retrying": {
+  "method": "error",
+  "params": {
+   "threadId": "thread-0001",
+   "turnId": "turn-0001",
+   "willRetry": true,
+   "error": {
+    "message": "Reconnecting... 1/5",
+    "codexErrorInfo": {
+     "responseStreamDisconnected": {
+      "httpStatusCode": null
+     }
+    }
+   }
+  }
+ }
+}

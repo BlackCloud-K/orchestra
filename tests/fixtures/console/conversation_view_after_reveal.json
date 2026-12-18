@@ -1,0 +1,53 @@
+{
+  "conversation": {
+    "id": "C-0001",
+    "title": "方案讨论",
+    "project": "P-0001",
+    "hidden": false,
+    "busy": true,
+    "latest_seq": 52,
+    "approval": null,
+    "approval_effective": "auto"
+  },
+  "project": null,
+  "members": [],
+  "messages": [
+    {
+      "id": "C-0001.n4",
+      "seq": 36,
+      "author": "C-0001.m2",
+      "round": 2,
+      "at": "2026-12-14T09:36:00Z",
+      "text": "结论：选 A。",
+      "chars": 7,
+      "quotes": [],
+      "attachments": [],
+      "recipients": [],
+      "mode": null,
+      "turn": "C-0001.t4",
+      "sealed": false,
+      "revealed_seq": 52,
+      "notice": null
+    }
+  ],
+  "turns": [
+    {
+      "turn": "C-0001.t4",
+      "member": "C-0001.m2",
+      "round": 2,
+      "phase": "ended",
+      "outcome": "completed",
+      "reason_code": "answered",
+      "resets_at": null,
+      "stopping": false,
+      "partial_text": null,
+      "partial_offset": null,
+      "steps": 3,
+      "omitted": [],
+      "message": "C-0001.n4"
+    }
+  ],
+  "delegations": [],
+  "approvals": [],
+  "latest_seq": 52
+}

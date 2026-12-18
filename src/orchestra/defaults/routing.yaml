@@ -1,0 +1,19 @@
+roles:
+  execute:  {primary: codex/sol, fallback: [claude/sonnet, agy/hydrogen]}
+  research: {primary: agy/hydrogen, fallback: [claude/sonnet]}
+  review:   {candidates: [claude/sonnet, agy/hydrogen, codex/sol], rule: vendor_differs_from_author}
+  plan:     {primary: claude/opus}
+ladders:
+  codex:  [luna/low, sol/low, sol/medium, sol/high]
+  claude: [haiku/medium, sonnet/medium, opus/medium, opus/high]
+  agy:    [hydrogen/low, hydrogen/medium, hydrogen/high]
+start_rung:
+  foundation: top
+  explore: bottom
+  experiment: middle
+  default: middle
+exploration_pct: 10
+cost_estimates:
+  S: {codex: [2, 0.4],  claude: [3, 0.6],  agy: [2, 0.3]}
+  M: {codex: [6, 1.2],  claude: [8, 1.6],  agy: [5, 0.8]}
+  L: {codex: [15, 3.0], claude: [20, 4.0], agy: [12, 2.0]}

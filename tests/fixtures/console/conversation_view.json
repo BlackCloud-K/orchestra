@@ -1,0 +1,299 @@
+{
+  "conversation": {
+    "id": "C-0001",
+    "title": "方案讨论",
+    "project": "P-0001",
+    "hidden": false,
+    "busy": true,
+    "latest_seq": 44,
+    "approval": null,
+    "approval_effective": "auto"
+  },
+  "project": {
+    "id": "P-0001",
+    "title": "orchestra",
+    "path": "D:/work/orchestra"
+  },
+  "members": [
+    {
+      "id": "C-0001.m1",
+      "vendor": "claude",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "name": null,
+      "status": "awaiting_approval",
+      "reason": null,
+      "resets_at": null,
+      "generation": 2,
+      "delegate": "unverified",
+      "removed": false
+    },
+    {
+      "id": "C-0001.m2",
+      "vendor": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": null,
+      "name": null,
+      "status": "paused",
+      "reason": "额度用尽，重置后可继续",
+      "resets_at": "2026-12-14T11:00:00Z",
+      "generation": 1,
+      "delegate": "unverified",
+      "removed": false
+    },
+    {
+      "id": "C-0001.m3",
+      "vendor": "agy",
+      "model": null,
+      "effort": null,
+      "name": null,
+      "status": "unavailable",
+      "reason": "直连模式未验证（门槛 P-C）",
+      "resets_at": null,
+      "generation": 0,
+      "delegate": "unavailable",
+      "removed": false
+    }
+  ],
+  "messages": [
+    {
+      "id": "C-0001.n1",
+      "seq": 10,
+      "author": "user",
+      "round": 1,
+      "at": "2026-12-14T09:10:00Z",
+      "text": "请比较两种方案。",
+      "chars": 8,
+      "quotes": [],
+      "attachments": [],
+      "recipients": [
+        "C-0001.m1",
+        "C-0001.m2"
+      ],
+      "mode": "ordered",
+      "turn": null,
+      "sealed": false,
+      "revealed_seq": null,
+      "notice": null
+    },
+    {
+      "id": "C-0001.n2",
+      "seq": 21,
+      "author": "C-0001.m1",
+      "round": 1,
+      "at": "2026-12-14T09:21:00Z",
+      "text": "方案 A 更简单……",
+      "chars": 10,
+      "quotes": [],
+      "attachments": [],
+      "recipients": [],
+      "mode": null,
+      "turn": "C-0001.t1",
+      "sealed": false,
+      "revealed_seq": null,
+      "notice": null
+    },
+    {
+      "id": "C-0001.n3",
+      "seq": 30,
+      "author": "user",
+      "round": 2,
+      "at": "2026-12-14T09:30:00Z",
+      "text": "盲答：各自给出结论。",
+      "chars": 10,
+      "quotes": [
+        {
+          "message": "C-0001.n2",
+          "author": "C-0001.m1",
+          "round": 1,
+          "start": 1,
+          "end": 2,
+          "excerpt": "第二段开头……"
+        }
+      ],
+      "attachments": [],
+      "recipients": [
+        "C-0001.m1",
+        "C-0001.m2"
+      ],
+      "mode": "blind",
+      "turn": null,
+      "sealed": false,
+      "revealed_seq": null,
+      "notice": null
+    },
+    {
+      "id": "C-0001.n4",
+      "seq": 36,
+      "author": "C-0001.m2",
+      "round": 2,
+      "at": "2026-12-14T09:36:00Z",
+      "text": "",
+      "chars": null,
+      "quotes": [],
+      "attachments": [],
+      "recipients": [],
+      "mode": null,
+      "turn": "C-0001.t4",
+      "sealed": true,
+      "revealed_seq": null,
+      "notice": null
+    },
+    {
+      "id": "C-0001.n5",
+      "seq": 40,
+      "author": "user",
+      "round": 3,
+      "at": "2026-12-14T09:40:00Z",
+      "text": "<script>alert(1)</script> 继续",
+      "chars": 29,
+      "quotes": [],
+      "attachments": [],
+      "recipients": [
+        "C-0001.m1"
+      ],
+      "mode": "single",
+      "turn": null,
+      "sealed": false,
+      "revealed_seq": null,
+      "notice": null
+    },
+    {
+      "id": "C-0001.n6",
+      "seq": 44,
+      "author": "orchestra",
+      "round": 4,
+      "at": "2026-12-14T09:44:00Z",
+      "text": "[Orchestra] Requests this session delegated with `ask` have ended.\n\nQ-021 ok",
+      "chars": 70,
+      "quotes": [],
+      "attachments": [],
+      "recipients": [],
+      "mode": null,
+      "turn": null,
+      "sealed": false,
+      "revealed_seq": null,
+      "notice": {
+        "member": "C-0001.m1",
+        "items": [
+          {
+            "ask": "Q-021",
+            "target": "codex",
+            "status": "succeeded"
+          }
+        ]
+      }
+    }
+  ],
+  "turns": [
+    {
+      "turn": "C-0001.t4",
+      "member": "C-0001.m2",
+      "round": 2,
+      "phase": "ended",
+      "outcome": "completed",
+      "reason_code": "answered",
+      "resets_at": null,
+      "stopping": false,
+      "partial_text": null,
+      "partial_offset": null,
+      "steps": null,
+      "omitted": [],
+      "message": "C-0001.n4"
+    },
+    {
+      "turn": "C-0001.t5",
+      "member": "C-0001.m1",
+      "round": 3,
+      "phase": "started",
+      "outcome": null,
+      "reason_code": null,
+      "resets_at": null,
+      "stopping": false,
+      "partial_text": "正在检查仓库……",
+      "partial_offset": 8,
+      "steps": 2,
+      "omitted": [
+        "C-0001.n1"
+      ],
+      "message": null
+    }
+  ],
+  "delegations": [
+    {
+      "ask_id": "Q-7",
+      "parent": {
+        "member": "C-0001.m1",
+        "turn": "C-0001.t5"
+      },
+      "target": "codex",
+      "status": "done_unclaimed",
+      "model": "gpt-6.2-sol",
+      "effort": null,
+      "accepted_seq": null,
+      "request_key": null,
+      "accepted_at": null,
+      "started_at": null,
+      "finished_at": null,
+      "delivered_at": null,
+      "delivered_seq": null,
+      "continue_from": null,
+      "denied_count": 0,
+      "denied": [],
+      "reason": null
+    },
+    {
+      "ask_id": "Q-6",
+      "parent": {
+        "member": "C-0001.m1",
+        "turn": "C-0001.t1"
+      },
+      "target": "agy",
+      "status": "handed_back",
+      "model": null,
+      "effort": null,
+      "accepted_seq": null,
+      "request_key": null,
+      "accepted_at": null,
+      "started_at": null,
+      "finished_at": null,
+      "delivered_at": null,
+      "delivered_seq": null,
+      "continue_from": null,
+      "denied_count": 0,
+      "denied": [],
+      "reason": null
+    }
+  ],
+  "approvals": [
+    {
+      "approval": "C-0001.a1",
+      "binding": {
+        "conversation": "C-0001",
+        "member": "C-0001.m1",
+        "generation": 2,
+        "turn": "C-0001.t5"
+      },
+      "prompt": {
+        "kind": "command",
+        "title": "运行命令",
+        "detail": "git status",
+        "options": [
+          {
+            "id": "allow_once",
+            "label": "允许一次",
+            "allow": true
+          },
+          {
+            "id": "deny",
+            "label": "拒绝",
+            "allow": false
+          }
+        ]
+      },
+      "opened_at": "2026-12-14T09:00:00Z",
+      "expires_at": "2026-12-14T09:30:00Z"
+    }
+  ],
+  "latest_seq": 44
+}

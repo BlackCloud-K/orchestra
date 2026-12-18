@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "orchestra": {
+      "command": "orchestra",
+      "args": ["mcp", "--harness", "<claude|codex|agy>"]
+    }
+  }
+}

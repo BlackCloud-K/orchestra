@@ -1,0 +1,20 @@
+{
+  "client_key": "page-5f2c",
+  "text": "盲答：各自给出结论。",
+  "recipients": [
+    "C-0001.m1",
+    "C-0001.m2"
+  ],
+  "mode": "blind",
+  "quotes": [
+    {
+      "message": "C-0001.n2",
+      "author": "C-0001.m1",
+      "round": 1,
+      "start": 1,
+      "end": 2,
+      "excerpt": "第二段开头……"
+    }
+  ],
+  "attachments": []
+}

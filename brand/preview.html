@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Orchestra 品牌资产</title>
+<link rel="icon" href="svg/favicon.svg">
+<style>
+  :root { --paper: #F6F4EF; --night: #14161B; --ink: #24221E; --muted: #6F6B63; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #EDEAE3; color: var(--ink);
+         font-family: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 40px 28px 80px; }
+  h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
+  h2 { font-size: 15px; font-weight: 600; margin: 40px 0 12px; }
+  p.note { color: var(--muted); font-size: 13px; margin: 0 0 12px; line-height: 1.6; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .panel { border-radius: 14px; padding: 28px; display: flex; flex-wrap: wrap; gap: 28px;
+           align-items: center; justify-content: center; min-height: 160px; }
+  .light { background: var(--paper); }
+  .dark { background: var(--night); }
+  .panel figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .panel figcaption { font-size: 11px; color: #8D897F; font-family: Consolas, monospace; }
+  .wide img { width: 100%; height: auto; border-radius: 12px; display: block; }
+  .swatches { display: flex; gap: 10px; flex-wrap: wrap; }
+  .sw { width: 150px; border-radius: 10px; overflow: hidden; background: #fff; font-size: 12px; }
+  .sw i { display: block; height: 56px; }
+  .sw span { display: block; padding: 6px 10px; font-family: Consolas, monospace; color: var(--muted); }
+  .sw b { display: block; padding: 6px 10px 0; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Orchestra 品牌资产</h1>
+  <p class="note">三拍：指挥打 3/4 拍的轨迹。纯线是主标志；强弱弱用于动画和宣传图。文件都在 <code>svg/</code> 和 <code>png/</code> 里，用法见 README.md。</p>
+
+  <h2>主标志</h2>
+  <div class="row">
+    <div class="panel light">
+      <figure><img src="svg/mark-accent.svg" width="120" alt=""><figcaption>mark-accent</figcaption></figure>
+      <figure><img src="svg/mark-ink.svg" width="120" alt=""><figcaption>mark-ink</figcaption></figure>
+      <figure><img src="svg/mark-accent.svg" width="32" alt=""><img src="svg/mark-accent.svg" width="20" alt=""><figcaption>32 / 20</figcaption></figure>
+    </div>
+    <div class="panel dark">
+      <figure><img src="svg/mark-accent-dark.svg" width="120" alt=""><figcaption>mark-accent-dark</figcaption></figure>
+      <figure><img src="svg/mark-white.svg" width="120" alt=""><figcaption>mark-white</figcaption></figure>
+      <figure><img src="svg/mark-accent-dark.svg" width="32" alt=""><img src="svg/mark-accent-dark.svg" width="20" alt=""><figcaption>32 / 20</figcaption></figure>
+    </div>
+  </div>
+
+  <h2>App 图标与 favicon</h2>
+  <div class="row">
+    <div class="panel light">
+      <figure><img src="svg/app-icon.svg" width="128" alt=""><figcaption>app-icon</figcaption></figure>
+      <figure><img src="svg/app-icon-soft.svg" width="128" alt=""><figcaption>app-icon-soft</figcaption></figure>
+      <figure><img src="png/app-icon-48.png" width="48" alt=""><img src="png/favicon-32.png" width="32" alt=""><img src="png/favicon-16.png" width="16" alt=""><figcaption>48 / 32 / 16</figcaption></figure>
+    </div>
+    <div class="panel dark">
+      <figure><img src="svg/app-icon-dark.svg" width="128" alt=""><figcaption>app-icon-dark</figcaption></figure>
+      <figure><img src="svg/app-icon.svg" width="128" alt=""><figcaption>app-icon</figcaption></figure>
+      <figure><img src="png/app-icon-48.png" width="48" alt=""><img src="png/favicon-32.png" width="32" alt=""><img src="png/favicon-16.png" width="16" alt=""><figcaption>48 / 32 / 16</figcaption></figure>
+    </div>
+  </div>
+
+  <h2>字标组合</h2>
+  <div class="row">
+    <div class="panel light">
+      <figure><img src="svg/lockup-horizontal.svg" height="64" alt=""><figcaption>lockup-horizontal</figcaption></figure>
+      <figure><img src="svg/lockup-vertical.svg" height="120" alt=""><figcaption>lockup-vertical</figcaption></figure>
+    </div>
+    <div class="panel dark">
+      <figure><img src="svg/lockup-horizontal-dark.svg" height="64" alt=""><figcaption>lockup-horizontal-dark</figcaption></figure>
+      <figure><img src="svg/lockup-vertical-dark.svg" height="120" alt=""><figcaption>lockup-vertical-dark</figcaption></figure>
+    </div>
+  </div>
+
+  <h2>动态</h2>
+  <p class="note">左：生成中（小点沿三拍走，第一拍最重）。右：绘制入场，只播一次，刷新页面重看。</p>
+  <div class="row">
+    <div class="panel light">
+      <figure><img src="svg/loader.svg" width="120" alt=""><figcaption>loader</figcaption></figure>
+      <figure><img src="svg/loader.svg" width="28" alt=""><figcaption>28</figcaption></figure>
+      <figure><img src="svg/mark-draw.svg" width="120" alt=""><figcaption>mark-draw</figcaption></figure>
+    </div>
+    <div class="panel dark">
+      <figure><img src="svg/loader-dark.svg" width="120" alt=""><figcaption>loader-dark</figcaption></figure>
+      <figure><img src="svg/loader-dark.svg" width="28" alt=""><figcaption>28</figcaption></figure>
+      <figure><img src="svg/mark-draw-dark.svg" width="120" alt=""><figcaption>mark-draw-dark</figcaption></figure>
+    </div>
+  </div>
+
+  <h2>强弱弱</h2>
+  <div class="row">
+    <div class="panel light"><figure><img src="svg/mark-beats.svg" width="160" alt=""><figcaption>mark-beats</figcaption></figure></div>
+    <div class="panel dark"><figure><img src="svg/mark-beats-dark.svg" width="160" alt=""><figcaption>mark-beats-dark</figcaption></figure></div>
+  </div>
+
+  <h2>宣传图</h2>
+  <div class="wide" style="display:grid;gap:12px">
+    <img src="svg/hero.svg" alt="">
+    <img src="svg/hero-dark.svg" alt="">
+    <img src="svg/social-card.svg" alt="" style="max-width:720px">
+  </div>
+
+  <h2>主色</h2>
+  <p class="note">控制台可以在五个主色之间切换，默认群青。每个主色在 <code>accents/&lt;名字&gt;/</code> 下有标志、App 图标、favicon、托盘图标。</p>
+  <div class="swatches">
+    <div class="sw"><i style="background:linear-gradient(90deg,#3B4CC0 50%,#7F9CF0 50%)"></i><b>群青 ultramarine（默认）</b><span>#3B4CC0 / #7F9CF0</span></div>
+    <div class="sw"><i style="background:linear-gradient(90deg,#4F55C9 50%,#9096F3 50%)"></i><b>靛蓝 indigo</b><span>#4F55C9 / #9096F3</span></div>
+    <div class="sw"><i style="background:linear-gradient(90deg,#24407A 50%,#8FA6D8 50%)"></i><b>藏青 navy</b><span>#24407A / #8FA6D8</span></div>
+    <div class="sw"><i style="background:linear-gradient(90deg,#6650C8 50%,#A898F2 50%)"></i><b>蓝紫 violet</b><span>#6650C8 / #A898F2</span></div>
+    <div class="sw"><i style="background:linear-gradient(90deg,#24221E 50%,#E8E6E1 50%)"></i><b>墨黑 ink</b><span>#24221E / #E8E6E1</span></div>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <div class="panel light">
+      <img src="accents/ultramarine/app-icon.svg" width="56" alt=""><img src="accents/indigo/app-icon.svg" width="56" alt=""><img src="accents/navy/app-icon.svg" width="56" alt=""><img src="accents/violet/app-icon.svg" width="56" alt=""><img src="accents/ink/app-icon.svg" width="56" alt="">
+    </div>
+    <div class="panel dark">
+      <img src="accents/ultramarine/mark-dark.svg" width="56" alt=""><img src="accents/indigo/mark-dark.svg" width="56" alt=""><img src="accents/navy/mark-dark.svg" width="56" alt=""><img src="accents/violet/mark-dark.svg" width="56" alt=""><img src="accents/ink/mark-dark.svg" width="56" alt="">
+    </div>
+  </div>
+
+  <h2>其他颜色</h2>
+  <div class="swatches">
+    <div class="sw"><i style="background:#F6F4EF"></i><b>纸</b><span>#F6F4EF</span></div>
+    <div class="sw"><i style="background:#24221E"></i><b>墨</b><span>#24221E</span></div>
+    <div class="sw"><i style="background:#14161B"></i><b>夜</b><span>#14161B</span></div>
+  </div>
+</main>
+</body>
+</html>

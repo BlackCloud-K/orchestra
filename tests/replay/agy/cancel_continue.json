@@ -1,0 +1,42 @@
+{
+  "cancelled_turn": {
+    "updates": [
+      {
+        "sessionId": "$SID",
+        "update": {
+          "sessionUpdate": "agent_message_chunk",
+          "content": {"type": "text", "text": "Prime numbers start with 2, 3, 5.\n"}
+        }
+      }
+    ],
+    "cancel_result": {
+      "stopReason": "cancelled",
+      "usage": {
+        "inputTokens": 1200,
+        "outputTokens": 5,
+        "cachedReadTokens": 0,
+        "totalTokens": 1205
+      }
+    }
+  },
+  "next_turn": {
+    "updates": [
+      {
+        "sessionId": "$SID",
+        "update": {
+          "sessionUpdate": "agent_message_chunk",
+          "content": {"type": "text", "text": "ALIVE\n"}
+        }
+      }
+    ],
+    "result": {
+      "stopReason": "end_turn",
+      "usage": {
+        "inputTokens": 1250,
+        "outputTokens": 1,
+        "cachedReadTokens": 800,
+        "totalTokens": 2051
+      }
+    }
+  }
+}

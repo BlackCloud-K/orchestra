@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Orchestra 控制台 · 设计样稿</title>
+<link rel="stylesheet" href="../console.css">
+</head>
+<body>
+<!-- Static design mockup with made-up data (docs/console-design.md). Not the live page. -->
+<div class="app">
+  <header class="topbar">
+    <span class="brand">Orchestra</span>
+    <select class="select" aria-label="任务"><option>M-0003 控制台 v1（进行中）</option></select>
+    <span class="pill running">日间模式</span>
+    <span class="spacer"></span>
+    <label class="small muted">Claude
+      <select class="select"><option>opus · high</option></select>
+    </label>
+    <label class="small muted">Gemini
+      <select class="select"><option>hydrogen · medium</option></select>
+    </label>
+    <span class="conn"><span class="dot live"></span>实时 · #4182</span>
+  </header>
+
+  <main class="chat">
+    <div class="messages">
+      <div class="msg who-user">
+        <div class="avatar">你</div>
+        <div>
+          <div class="msg-head"><span class="name">你</span><span class="muted">22:41</span></div>
+          <div class="msg-body"><p>@Claude 把控制台的审批卡片做出来，夜间计划也要能批。</p></div>
+        </div>
+      </div>
+
+      <div class="msg who-claude">
+        <div class="avatar">C</div>
+        <div>
+          <div class="msg-head"><span class="name">Claude</span><span class="muted">总指挥 · 22:41</span></div>
+          <div class="msg-body">
+            <div class="progress-line">拆成两单：卡片界面交给 Codex，内核的批量审批接口我先写规格。</div>
+            <details class="notes"><summary>工作笔记 · 4 步</summary>
+              <ol>
+                <li>读 CON-07 和审批接口</li>
+                <li>mission_status：B-02 无进行中的工单</li>
+                <li>task_submit T-0041（execute，codex）</li>
+                <li>task_submit T-0042（execute，codex）</li>
+              </ol>
+            </details>
+            <p>已派出 <b>T-0041</b>（审批卡片界面）和 <b>T-0042</b>（夜间计划批量审批）。两单都有检查命令，完成后我看一眼改动再汇报。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="report"><span class="pill done">已合并</span><span class="mono">T-0039</span>额度条显示重置时间 · Codex sol/low · 18 分钟</div>
+      <div class="report"><span class="pill failed">失败</span><span class="mono">T-0040</span>检查 <span class="mono">pytest</span> 退出码 1 · 已自动重试 1 次</div>
+
+      <div class="msg who-user">
+        <div class="avatar">你</div>
+        <div>
+          <div class="msg-head"><span class="name">你</span><span class="muted">22:47</span><span class="tag">两人都答 · 盲答</span></div>
+          <div class="msg-body"><p>T-0040 一直失败，是测试写错了还是实现有问题？</p></div>
+        </div>
+      </div>
+
+      <div class="msg who-gemini">
+        <div class="avatar">H</div>
+        <div>
+          <div class="msg-head"><span class="name">Gemini</span><span class="muted">22:48</span><span class="tag sealed">已写完 · 待同时公开</span></div>
+          <div class="sealed-box">回答已封存，Claude 写完后两份同时公开。</div>
+        </div>
+      </div>
+
+      <div class="msg who-claude">
+        <div class="avatar">C</div>
+        <div>
+          <div class="msg-head"><span class="name">Claude</span><span class="muted">22:48</span><span class="tag">正在写…</span></div>
+          <div class="msg-body"><div class="progress-line">在看 T-0040 的检查输出和 diff。</div></div>
+        </div>
+      </div>
+
+      <div class="msg who-user">
+        <div class="avatar">你</div>
+        <div>
+          <div class="msg-head"><span class="name">你</span><span class="muted">22:49</span><span class="tag queued">Gemini 排队中</span></div>
+          <div class="msg-body"><p>顺便看下是不是 Windows 路径的问题。</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="composer">
+      <div class="composer-row">
+        <span class="small muted">发给</span>
+        <span class="chip">@Claude</span>
+        <span class="chip">@Gemini</span>
+        <span class="chip on">两人都答</span>
+        <select class="select" aria-label="两人都答方式"><option>顺序</option><option selected>盲答</option></select>
+        <span class="spacer" style="flex:1"></span>
+        <span class="attachment">截图 2026-12-09.png · 214 KB ✕</span>
+      </div>
+      <textarea placeholder="说点什么。不 @ 的话由总指挥回答。Enter 发送，Shift+Enter 换行"></textarea>
+      <div class="composer-row">
+        <button class="btn">📎 上传</button>
+        <span class="small muted">图片、PDF、表格都可以；存进 .orchestra/uploads/</span>
+        <span class="spacer" style="flex:1"></span>
+        <button class="btn primary">发送</button>
+      </div>
+    </div>
+  </main>
+
+  <aside class="side">
+    <section class="panel">
+      <h2>待你审批 <span>2</span></h2>
+      <div class="panel-body">
+        <div class="card">
+          <h3>L3 决策：删除旧的 legacy 配置目录</h3>
+          <div class="small muted">来自 Claude · 决策 D-0012 · 红线：删除用户数据</div>
+          <p class="small">迁移已完成，旧目录 <span class="mono">~/.orchestra-old</span> 不再使用，建议删除以免混淆。</p>
+          <textarea rows="1" placeholder="附一句话（可选，会原样记录）"></textarea>
+          <div class="actions"><button class="btn primary">批准</button><button class="btn danger">拒绝</button><button class="btn">问一句</button></div>
+        </div>
+        <div class="card">
+          <h3>夜间计划：3 单，预算 20%</h3>
+          <div class="small muted">今晚 23:00 – 07:00 · 可逐单勾选</div>
+          <div class="small"><label><input type="checkbox" checked> T-0043 计分板（M）</label><br><label><input type="checkbox" checked> T-0044 早报（S）</label><br><label><input type="checkbox"> T-0045 重构路由（L，预计 9%）</label></div>
+          <div class="actions"><button class="btn primary">批准所选</button><button class="btn">全部拒绝</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>工单 <span class="muted">进行 2 · 排队 1 · 完成 7</span></h2>
+      <div class="panel-body">
+        <div class="branch">B-01 控制台界面 <span class="muted">· 负责者 Claude</span></div>
+        <div class="task"><span class="mono">T-0041</span><span class="title">审批卡片界面</span><span class="pill running">执行中</span><span class="meta">codex sol/low · D-0010 · 4 分钟</span></div>
+        <div class="task"><span class="mono">T-0040</span><span class="title">上传接口测试</span><span class="pill failed">失败</span><span class="meta">codex luna/low · 检查失败 · 已重试 1 次</span></div>
+        <div class="task"><span class="mono">T-0039</span><span class="title">额度条显示重置时间</span><span class="pill done">已合并</span><span class="meta">codex sol/low · 0.4% 周额度</span></div>
+        <div class="branch">B-02 夜间计划 <span class="muted">· 负责者 Gemini</span></div>
+        <div class="task"><span class="mono">T-0042</span><span class="title">夜间计划批量审批</span><span class="pill waiting">等依赖</span><span class="meta">等 T-0041 合并</span></div>
+        <div class="task"><span class="mono">T-0038</span><span class="title">评审 T-0037</span><span class="pill done">通过</span><span class="meta">agy hydrogen/low · 评审</span></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>额度 <span class="muted">读于 22:40</span></h2>
+      <div class="panel-body">
+        <div class="quota-row"><span class="pool">Claude</span>
+          <div class="quota-bars">
+            <div class="bar-label"><span>5 小时 62%</span><span>23:20 重置</span></div><div class="bar warn"><span style="width:62%"></span></div>
+            <div class="bar-label"><span>本周 18%</span><span>12-16 重置</span></div><div class="bar"><span style="width:18%"></span></div>
+          </div></div>
+        <div class="quota-row"><span class="pool">Codex</span>
+          <div class="quota-bars">
+            <div class="bar-label"><span>5 小时 14%</span><span>04:58 重置</span></div><div class="bar"><span style="width:14%"></span></div>
+            <div class="bar-label"><span>本周 88%</span><span>12-10 重置</span></div><div class="bar high"><span style="width:88%"></span></div>
+          </div></div>
+        <div class="quota-row"><span class="pool">agy</span>
+          <div class="quota-bars">
+            <div class="bar-label"><span class="estimate">5 小时 ≈3%（估算）</span><span>05:40 重置</span></div><div class="bar"><span style="width:3%"></span></div>
+            <div class="bar-label"><span>本周 44%</span><span>12-14 重置</span></div><div class="bar"><span style="width:44%"></span></div>
+          </div></div>
+      </div>
+    </section>
+  </aside>
+</div>
+</body>
+</html>

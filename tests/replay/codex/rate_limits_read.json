@@ -1,0 +1,29 @@
+{
+ "source": "Hand-trimmed from the M0 recording p02_turns, account/rateLimits/read (codex-cli 0.174.0); account ids and credits removed.",
+ "result": {
+  "ordinaryUsageAllowed": true,
+  "rateLimits": {
+   "limitId": "codex",
+   "limitName": null,
+   "normalModelSlug": null,
+   "primary": {
+    "usedPercent": 3,
+    "windowDurationMins": 300,
+    "resetsAt": 1796708351
+   },
+   "secondary": {
+    "usedPercent": 52,
+    "windowDurationMins": 10080,
+    "resetsAt": 1796920469
+   },
+   "credits": {
+    "hasCredits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "planType": "plus",
+   "rateLimitReachedType": null
+  },
+  "accountId": null
+ }
+}

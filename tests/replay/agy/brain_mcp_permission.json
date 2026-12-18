@@ -1,0 +1,181 @@
+{
+ "_note": "Recorded from a real agy acp run (brain turn that called the orchestra mission_status tool with permission prompts left on). Session id replaced by $SID; config/command/title notifications dropped.",
+ "updates": [
+  {
+   "sessionId": "$SID",
+   "update": {
+    "sessionUpdate": "usage_update",
+    "used": 11435,
+    "size": 1048576
+   }
+  },
+  {
+   "sessionId": "$SID",
+   "update": {
+    "sessionUpdate": "agent_message_chunk",
+    "content": {
+     "type": "text",
+     "text": "<progress>checking</"
+    }
+   }
+  },
+  {
+   "sessionId": "$SID",
+   "update": {
+    "sessionUpdate": "agent_message_chunk",
+    "content": {
+     "type": "text",
+     "text": "progress>"
+    }
+   }
+  },
+  {
+   "sessionId": "$SID",
+   "update": {
+    "sessionUpdate": "usage_update",
+    "used": 11902,
+    "size": 1048576
+   }
+  },
+  {
+   "sessionId": "$SID",
+   "update": {
+    "sessionUpdate": "tool_call",
+    "toolCallId": "call_14973963350734771571",
+    "name": "call_mcp_tool",
+    "args": {
+     "Arguments": {},
+     "ServerName": "orchestra",
+     "ToolName": "mission_status"
+    },
+    "status": "in_progress",
+    "kind": "execute",
+    "title": "MCP Tool mission_status",
+    "rawInput": {
+     "Arguments": {},
+     "ServerName": "orchestra",
+     "ToolName": "mission_status"
+    }
+   }
+  },
+  {
+   "sessionId": "$SID",
+   "update": {
+    "sessionUpdate": "tool_call_update",
+    "toolCallId": "call_14973963350734771571",
+    "name": "call_mcp_tool",
+    "args": {
+     "Arguments": {},
+     "ServerName": "orchestra",
+     "ToolName": "mission_status"
+    },
+    "status": "pending",
+    "kind": "execute",
+    "title": "MCP Tool mission_status",
+    "rawInput": {
+     "Arguments": {},
+     "ServerName": "orchestra",
+     "ToolName": "mission_status"
+    }
+   }
+  },
+  {
+   "$permission_request": {
+    "sessionId": "$SID",
+    "toolCall": {
+     "sessionUpdate": "tool_call",
+     "toolCallId": "call_14973963350734771571",
+     "name": "call_mcp_tool",
+     "args": {
+      "Arguments": {},
+      "ServerName": "orchestra",
+      "ToolName": "mission_status"
+     },
+     "status": "pending",
+     "kind": "execute",
+     "title": "MCP Tool mission_status",
+     "rawInput": {
+      "Arguments": {},
+      "ServerName": "orchestra",
+      "ToolName": "mission_status"
+     }
+    },
+    "options": [
+     {
+      "optionId": "allow",
+      "name": "Allow",
+      "kind": "allow_once"
+     },
+     {
+      "optionId": "deny",
+      "name": "Deny",
+      "kind": "reject_once"
+     }
+    ]
+   }
+  },
+  {
+   "sessionId": "$SID",
+   "update": {
+    "sessionUpdate": "tool_call_update",
+    "toolCallId": "call_14973963350734771571",
+    "name": "call_mcp_tool",
+    "args": {
+     "Arguments": {},
+     "ServerName": "orchestra",
+     "ToolName": "mission_status"
+    },
+    "status": "in_progress",
+    "kind": "execute",
+    "title": "MCP Tool mission_status",
+    "rawInput": {
+     "Arguments": {},
+     "ServerName": "orchestra",
+     "ToolName": "mission_status"
+    }
+   }
+  },
+  {
+   "sessionId": "$SID",
+   "update": {
+    "sessionUpdate": "tool_call_update",
+    "toolCallId": "call_14973963350734771571",
+    "name": "call_mcp_tool",
+    "args": {
+     "Arguments": {},
+     "ServerName": "orchestra",
+     "ToolName": "mission_status"
+    },
+    "status": "failed",
+    "kind": "execute",
+    "title": "MCP Tool mission_status",
+    "rawInput": {
+     "Arguments": {},
+     "ServerName": "orchestra",
+     "ToolName": "mission_status"
+    },
+    "rawOutput": "permission check failed for mcp \"orchestra/mission_status\": user denied permission for mcp(orchestra/mission_status)\nDo not attempt to circumvent this denial by rephrasing the command, using alternative tools/scripts (e.g. python, sh, curl), or accessing the same target resource. Proceed without performing this action.",
+    "content": [
+     {
+      "type": "content",
+      "content": {
+       "type": "text",
+       "text": "permission check failed for mcp \"orchestra/mission_status\": user denied permission for mcp(orchestra/mission_status)\nDo not attempt to circumvent this denial by rephrasing the command, using alternative tools/scripts (e.g. python, sh, curl), or accessing the same target resource. Proceed without performing this action."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "result": {
+  "stopReason": "end_turn",
+  "usage": {
+   "inputTokens": 11811,
+   "outputTokens": 91,
+   "cachedReadTokens": 0,
+   "cachedWriteTokens": 0,
+   "thoughtTokens": 49,
+   "totalTokens": 11902
+  }
+ }
+}

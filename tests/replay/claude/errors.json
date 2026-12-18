@@ -1,0 +1,102 @@
+{
+  "rate_limit": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": true,
+    "api_error_status": 429,
+    "duration_ms": 11706,
+    "duration_api_ms": 4480,
+    "num_turns": 1,
+    "result": "Claude AI usage limit reached|1796700000",
+    "stop_reason": "end_turn",
+    "session_id": "$SESSION",
+    "total_cost_usd": 0.0104,
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "uuid": "00000000-0000-4000-8000-0000000000a3"
+  },
+  "rate_limit_text": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": true,
+    "api_error_status": null,
+    "duration_ms": 11706,
+    "duration_api_ms": 4480,
+    "num_turns": 1,
+    "result": "You've hit your limit. Please try again later.",
+    "stop_reason": "end_turn",
+    "session_id": "$SESSION",
+    "total_cost_usd": 0.0104,
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "uuid": "00000000-0000-4000-8000-0000000000a3"
+  },
+  "overloaded": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": true,
+    "api_error_status": 529,
+    "duration_ms": 11706,
+    "duration_api_ms": 4480,
+    "num_turns": 1,
+    "result": "API Error: 529 Overloaded",
+    "stop_reason": "end_turn",
+    "session_id": "$SESSION",
+    "total_cost_usd": 0.0104,
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "uuid": "00000000-0000-4000-8000-0000000000a3"
+  },
+  "fatal": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": true,
+    "api_error_status": 401,
+    "duration_ms": 11706,
+    "duration_api_ms": 4480,
+    "num_turns": 1,
+    "result": "Invalid API key. Please run /login",
+    "stop_reason": "end_turn",
+    "session_id": "$SESSION",
+    "total_cost_usd": 0.0104,
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "uuid": "00000000-0000-4000-8000-0000000000a3"
+  },
+  "max_turns": {
+    "type": "result",
+    "subtype": "error_max_turns",
+    "is_error": true,
+    "api_error_status": null,
+    "duration_ms": 11706,
+    "duration_api_ms": 4480,
+    "num_turns": 1,
+    "result": "",
+    "stop_reason": "end_turn",
+    "session_id": "$SESSION",
+    "total_cost_usd": 0.0104,
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "uuid": "00000000-0000-4000-8000-0000000000a3"
+  }
+}

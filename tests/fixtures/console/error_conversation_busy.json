@@ -1,0 +1,5 @@
+{
+  "code": "conflict",
+  "reason": "conversation C-0001 cannot move while C-0001.m1 is answering (C-0001.t5)",
+  "hint": "Wait until it is idle, or stop the running work, then move it"
+}

@@ -1,0 +1,170 @@
+{
+  "init": {
+    "type": "system",
+    "subtype": "init",
+    "cwd": "<worktree>",
+    "session_id": "$SESSION",
+    "tools": [
+      "Bash",
+      "Read",
+      "Edit"
+    ],
+    "mcp_servers": [
+      {
+        "name": "orchestra",
+        "status": "connected",
+        "source": "dynamic"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "permissionMode": "bypassPermissions",
+    "slash_commands": [
+      "help",
+      "compact"
+    ],
+    "apiKeySource": "none",
+    "claude_code_version": "2.1.339",
+    "output_style": "default",
+    "agents": [
+      "general-purpose"
+    ],
+    "skills": [
+      "skill-a",
+      "skill-b",
+      "skill-c"
+    ],
+    "plugins": [
+      {
+        "name": "plugin-a"
+      },
+      {
+        "name": "plugin-b"
+      }
+    ],
+    "uuid": "00000000-0000-4000-8000-0000000000a1"
+  },
+  "thinking_tokens": {
+    "type": "system",
+    "subtype": "thinking_tokens",
+    "estimated_tokens": 50,
+    "estimated_tokens_delta": 50,
+    "session_id": "$SESSION"
+  },
+  "rate_limit_event": {
+    "type": "rate_limit_event",
+    "rate_limit_info": {
+      "status": "allowed",
+      "resetsAt": 1796700000,
+      "rateLimitType": "five_hour",
+      "overageStatus": "rejected",
+      "isUsingOverage": false,
+      "unifiedWindows": {
+        "five_hour": {
+          "utilization": 0.72,
+          "resetsAt": 1796700000,
+          "status": "allowed"
+        },
+        "seven_day": {
+          "utilization": 0.48,
+          "resetsAt": 1796788800,
+          "status": "allowed"
+        }
+      }
+    },
+    "uuid": "00000000-0000-4000-8000-0000000000a2",
+    "session_id": "$SESSION"
+  },
+  "tool_use": {
+    "type": "assistant",
+    "message": {
+      "model": "claude-haiku-5-5",
+      "id": "msg_0001",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_0001",
+          "name": "Bash",
+          "input": {
+            "command": "ping -n 8 127.0.0.1",
+            "description": "Ping localhost 8 times"
+          }
+        }
+      ],
+      "stop_reason": null,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 25
+      }
+    },
+    "parent_tool_use_id": null,
+    "session_id": "$SESSION"
+  },
+  "tool_result": {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "content": "Reply from 127.0.0.1",
+          "is_error": false,
+          "tool_use_id": "toolu_0001"
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "$SESSION"
+  },
+  "text": {
+    "type": "assistant",
+    "message": {
+      "model": "claude-haiku-5-5",
+      "id": "msg_0001",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "<redacted>"
+        },
+        {
+          "type": "text",
+          "text": "DONE"
+        }
+      ],
+      "stop_reason": null,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 25
+      }
+    },
+    "parent_tool_use_id": null,
+    "session_id": "$SESSION"
+  },
+  "result": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "api_error_status": null,
+    "duration_ms": 11706,
+    "duration_api_ms": 4480,
+    "num_turns": 3,
+    "result": "DONE",
+    "stop_reason": "end_turn",
+    "session_id": "$SESSION",
+    "total_cost_usd": 0.0104,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 46336,
+      "cache_read_input_tokens": 79432,
+      "output_tokens": 432,
+      "service_tier": "standard"
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "uuid": "00000000-0000-4000-8000-0000000000a3"
+  }
+}

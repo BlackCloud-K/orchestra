@@ -1,0 +1,5 @@
+{
+  "code": "not_found",
+  "reason": "the console is turned off (console.enabled is false)",
+  "hint": "Set console.enabled: true in config.yaml and restart the personal service"
+}

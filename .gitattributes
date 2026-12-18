@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.jpg binary
+
+# Vendored third-party files are kept byte for byte (VERSIONS.md lists their SHA-256).
+src/orchestra/console/static/vendor/** -text

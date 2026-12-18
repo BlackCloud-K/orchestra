@@ -1,0 +1,46 @@
+{
+ "source": "Hand-trimmed from the M0 recording p03_mcp_session (codex-cli 0.174.0): the denied call with approval policy never, and the approved call. Placeholders replace ids and paths.",
+ "denied": {
+  "method": "item/completed",
+  "params": {
+   "item": {
+    "type": "mcpToolCall",
+    "id": "item-mcp",
+    "server": "orchestra",
+    "environmentId": null,
+    "tool": "whoami",
+    "status": "failed",
+    "arguments": {},
+    "result": null,
+    "error": {
+     "message": "MCP tool call requires approval, but approval policy is never"
+    },
+    "durationMs": 0
+   },
+   "threadId": "thread-0001",
+   "turnId": "turn-0001",
+   "contentTokenCount": null,
+   "completedAtMs": 5
+  }
+ },
+ "started": {
+  "method": "item/started",
+  "params": {
+   "item": {
+    "type": "mcpToolCall",
+    "id": "item-mcp",
+    "server": "orchestra",
+    "environmentId": null,
+    "tool": "whoami",
+    "status": "inProgress",
+    "arguments": {},
+    "result": null,
+    "error": null,
+    "durationMs": null
+   },
+   "threadId": "thread-0001",
+   "turnId": "turn-0001",
+   "startedAtMs": 4
+  }
+ }
+}

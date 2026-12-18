@@ -1,0 +1,5 @@
+gemini-4-hydrogen-low	Gemini 4 Hydrogen (Low)
+gemini-4-hydrogen-medium	Gemini 4 Hydrogen (Medium)
+gemini-4-hydrogen-high	Gemini 4 Hydrogen (High)
+gemini-4-neon-medium	Gemini 4 Neon (Medium)
+gemini-4-neon-xhigh	Gemini 4 Neon (XHigh)

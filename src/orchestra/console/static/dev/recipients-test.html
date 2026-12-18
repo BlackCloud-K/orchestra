@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>Orchestra recipients preview (T-074)</title>
+  <style>
+    body { font-family: system-ui, "Segoe UI", sans-serif; max-width: 760px; margin: 24px auto; padding: 0 16px; color: #1f2328; }
+    .chips { display: flex; gap: 8px; margin: 12px 0 6px; }
+    button.chip { border: 1px solid #d0d7de; border-radius: 14px; background: #fff; padding: 4px 12px; cursor: pointer; }
+    button.chip.on { background: #0969da; color: #fff; border-color: #0969da; }
+    textarea { width: 100%; min-height: 70px; font: inherit; box-sizing: border-box; }
+    .line { font-size: 13px; color: #57606a; margin: 6px 0; }
+    pre { background: #f6f8fa; padding: 8px; border-radius: 6px; }
+    .pass { color: #116329; } .fail { color: #82071e; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>收件人：手动预览</h1>
+  <p class="line">逻辑和控制台共用 <code>js/recipients_model.js</code>。试试：先点 @Claude，再在文本里打 <code>@Gemini 你看看</code>；在 @ 提及末尾按 Backspace；Ctrl+Z 撤销；点按钮改写句首的 @。</p>
+  <div class="chips">
+    <button type="button" class="chip" id="chip-claude">@Claude</button>
+    <button type="button" class="chip" id="chip-gemini">@Gemini</button>
+    <button type="button" class="chip" id="chip-both">两人都答</button>
+    <select id="both-mode" disabled><option value="sequential">顺序</option><option value="blind">盲答</option></select>
+  </div>
+  <div class="line" id="summary"></div>
+  <textarea id="input" placeholder="在这里输入"></textarea>
+  <h2>将发送的字段</h2>
+  <pre id="fields"></pre>
+  <h2>自检</h2>
+  <div id="checks"></div>
+  <script type="module">
+    import { clickRecipient, effectiveRecipients, mentionDeletion, sendFields } from "/js/recipients_model.js";
+    import { recipientState, recipientSummary } from "/js/threads_model.js";
+
+    const $ = (id) => document.getElementById(id);
+    const input = $("input");
+    let picked = recipientState(["claude"]);
+    let hint = "";
+    const chips = { claude: $("chip-claude"), gemini: $("chip-gemini") };
+
+    function paint() {
+      const eff = effectiveRecipients(input.value, picked);
+      for (const [m, c] of Object.entries(chips)) c.classList.toggle("on", eff.mentions.has(m));
+      $("chip-both").classList.toggle("on", eff.both);
+      $("both-mode").disabled = !eff.both;
+      $("summary").textContent = recipientSummary(eff) + (eff.fromText ? "（按文字里的 @）" : "") + (hint ? " " + hint : "");
+      $("fields").textContent = JSON.stringify(sendFields(input.value, picked), null, 2) +
+        "\n默认（按钮）：" + [...picked.mentions].join(",");
+    }
+    function click(key) {
+      const r = clickRecipient(input.value, picked, key);
+      picked = r.picked; hint = r.hint || "";
+      input.value = r.text; paint();
+    }
+    for (const [m, c] of Object.entries(chips)) c.addEventListener("click", () => click(m));
+    $("chip-both").addEventListener("click", () => click("both"));
+    $("both-mode").addEventListener("change", paint);
+    input.addEventListener("input", () => { hint = ""; paint(); });
+    input.addEventListener("keydown", (event) => {
+      if (event.key !== "Backspace" && event.key !== "Delete") return;
+      const r = mentionDeletion(input.value, input.selectionStart, input.selectionEnd, event.key);
+      if (!r) return;
+      event.preventDefault();
+      input.setSelectionRange(r.start, r.end);
+      if (!document.execCommand("delete")) {
+        input.setRangeText("", r.start, r.end, "end");
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    });
+    paint();
+
+    // Automatic checks of the pure functions.
+    const out = [];
+    const check = (name, ok) => out.push(`<div class="${ok ? "pass" : "fail"}">${ok ? "通过" : "失败"}：${name}</div>`);
+    const base = recipientState(["claude"]);
+    const members = (t, p = base) => [...effectiveRecipients(t, p).mentions].join(",");
+    check("文字里的 @ 优先于按钮", members("@Gemini hi") === "gemini");
+    check("没有 @ 时用按钮", members("hi") === "claude");
+    check("删掉 @ 后默认回来", members("@Gemini hi", base) === "gemini" && members("hi", base) === "claude");
+    check("两个 @ 是两人都答", effectiveRecipients("@Claude @Gemini x", base).both === true);
+    let r = clickRecipient("@Gemini 你看看", base, "claude");
+    check("点 Claude 按点击顺序追加", r.text === "@Gemini @Claude 你看看" && r.picked.order.join() === "gemini,claude");
+    r = clickRecipient("@Gemini 你看看", base, "both");
+    check("点两人都答改写句首", r.text === "@Claude @Gemini 你看看");
+    r = clickRecipient("你看看 @Gemini 吧", base, "claude");
+    check("句中的 @ 不改写，只提示", r.text === "你看看 @Gemini 吧" && !!r.hint);
+    const d = mentionDeletion("@Gemini 你看看", 7, 7, "Backspace");
+    check("Backspace 删整个提及和后面一个空格", d && d.start === 0 && d.end === 8);
+    check("Delete 在提及开头也删整个", mentionDeletion("a @Claude b", 2, 2, "Delete")?.end === 10);
+    check("在提及后的空格后面不触发", mentionDeletion("@Claude x", 8, 8, "Backspace") === null);
+    $("checks").innerHTML = out.join("");
+  </script>
+</body>
+</html>

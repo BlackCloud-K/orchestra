@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+*.egg-info/
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Orchestra runtime data (architecture.md 4.1): never committed
+.orchestra/events.jsonl
+.orchestra/snapshot.json
+.orchestra/runs/
+.orchestra/uploads/
+.orchestra-task/
+
+# Third-party source kept locally for reading only
+refs/
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+
+# Event log locks
+.orchestra/*.lock
+
+# Local acceptance artifacts
+tasks/*-baseline-*.txt
+
+# M0 raw probe output: contains account details, never commit
+probes/recordings/
+probes/results/
+probes/protocol/
+
+# Frontend Console V2 (W8/W10): dependencies and build artifacts are not committed
+frontend/console/node_modules/
+src/orchestra/console/static/v2/

@@ -1,0 +1,44 @@
+{
+  "conversation_id": "",
+  "status": "SUCCESS",
+  "response": "Gemini Models\tWeekly Limit Remaining\t97%\t2026-12-14T04:40:13Z\nGemini Models\tFive Hour Limit Remaining\t92%\t2026-12-08T07:15:09Z\n",
+  "duration_seconds": 0,
+  "num_turns": 0,
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 0,
+    "total_tokens": 0
+  },
+  "command": {
+    "name": "usage",
+    "data": {
+      "description": "Within each group, models share a weekly limit and a 5-hour limit.",
+      "groups": [
+        {
+          "name": "Gemini Models",
+          "description": "Models within this group: Gemini 4 Hydrogen",
+          "buckets": [
+            {
+              "id": "gemini-weekly",
+              "name": "Weekly Limit Remaining",
+              "description": "...",
+              "window": "weekly",
+              "remaining_fraction": 0.9690361618995667,
+              "reset_time": "2026-12-14T04:40:13Z"
+            },
+            {
+              "id": "gemini-5h",
+              "name": "Five Hour Limit Remaining",
+              "description": "...",
+              "window": "5h",
+              "remaining_fraction": 0.9222428202629089,
+              "reset_time": "2026-12-08T07:15:09Z"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

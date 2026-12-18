@@ -1,0 +1,22 @@
+[
+  {
+    "id": "C-0001",
+    "title": "方案讨论",
+    "project": "P-0001",
+    "hidden": false,
+    "busy": true,
+    "latest_seq": 44,
+    "approval": null,
+    "approval_effective": "auto"
+  },
+  {
+    "id": "C-0002",
+    "title": "随手问",
+    "project": null,
+    "hidden": false,
+    "busy": false,
+    "latest_seq": 12,
+    "approval": null,
+    "approval_effective": "auto"
+  }
+]

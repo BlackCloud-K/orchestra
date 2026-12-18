@@ -1,0 +1,73 @@
+vendors:
+  claude:
+    models:
+      opus:   {id: claude-opus-5-5,   tier: 3}
+      sonnet: {id: claude-sonnet-5-5, tier: 2}
+      haiku:  {id: claude-haiku-5-5,  tier: 1}
+      fable:  {id: fable,             tier: 3}
+    efforts: [low, medium, high]
+    ceiling: opus
+  codex:
+    models:
+      sol:  {id: gpt-6.2-sol, tier: 3}
+      luna: {id: gpt-6-luna,  tier: 1}
+    efforts: [low, medium, high]
+    ceiling: sol
+  agy:
+    models:
+      hydrogen: {id: gemini-4-hydrogen, tier: 3}
+    efforts: [low, medium, high]
+# Names (case-insensitive, any part of a model name) of the cautious models: costly ones the router
+# never picks by itself. An explicit pin needs routing.confirm_cautious with the user's words.
+cautious_models: [astra, fable]
+reserve_pct: {weekly: 10, five_hour: 10}
+concurrency: {codex: 2, claude: 1, agy: 2, total: 4}
+timeouts: {task_max_minutes: 90, stall_minutes: 15}
+wake_batch_seconds: 180
+session_reuse:
+  claude: {max_idle_minutes: 30, max_context_tokens: 60000}
+  codex:  {max_idle_minutes: 10, max_context_tokens: 60000}
+  agy:    {max_idle_minutes: 5,  max_context_tokens: 60000}
+night: {budget_pct: 20}
+quota: {pause_at_used_pct: 95, resume_delay_minutes: 10, read_interval_minutes: 10, cached_token_weight: 0.1, task_redline_pct: 20}
+retry: {max_auto: 1}
+integration: {auto_on_verified: false}
+chat:
+  enabled: true
+  default_member: claude
+  sequential_order: [claude, gemini, codex]
+  claude: {model: opus, effort: high}
+  gemini: {model: hydrogen, effort: medium}
+  codex: {model: gpt-6.2-sol, effort: medium}
+  wake_settle_seconds: 5
+  wake_max_hold_seconds: 30
+  permissions:                       # what the brains' CLIs may do without asking (T-079)
+    wait_minutes: 1                  # how long a question waits for you before the brain carries on
+    ask_outside_project: true        # writing outside the project goes to you
+    mainline_branches: [main, master]   # a git merge while one of these is checked out goes to you
+    ask_commands:                    # shell commands that always go to you (case does not matter)
+      - "git push *"
+      - "git reset --hard *"
+      - "git branch -d *"
+      - "git branch -D *"
+      - "git branch --delete *"
+      - "git clean *"
+      - "git rm -r *"
+      - "git rm -f *"
+      - "rm -rf *"
+      - "rm -fr *"
+      - "rm -r *"
+      - "rm -R *"
+      - "Remove-Item * -Recurse*"
+      - "rd /s *"
+      - "rmdir /s *"
+      - "del /s *"
+      - "rm *[*]*"
+console:                             # personal Console V2 (architecture 13.8); values provisional
+  enabled: true                      # false: the console routes answer 404
+  max_live_sessions: 6               # member processes open at once (not the ask queue)
+  idle_minutes: {claude: 30, codex: 10, agy: 5}
+  max_delivery_chars: 200000         # larger deliveries keep the newest part and show the gap
+  stop_confirm_seconds: 30           # no end after a stop by then: "结果未确认"
+  approval_minutes: 30               # an unanswered approval expires as a refusal
+  progress_seconds: 2                # progress events and partial-answer checkpoints, at most

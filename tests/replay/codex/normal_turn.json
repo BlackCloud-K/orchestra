@@ -1,0 +1,450 @@
+{
+ "source": "Hand-trimmed from the M0 recording p02_turns (codex-cli 0.174.0); ids, paths, accounts and timestamps replaced by placeholders.",
+ "thread_start_result": {
+  "thread": {
+   "id": "thread-0001",
+   "sessionId": "thread-0001",
+   "ephemeral": false,
+   "status": {
+    "type": "idle"
+   },
+   "turns": []
+  },
+  "model": "gpt-6-luna",
+  "modelProvider": "openai",
+  "cwd": "/work/tree",
+  "instructionSources": [
+   "/work/tree/AGENTS.md"
+  ],
+  "approvalPolicy": "never",
+  "sandbox": {
+   "type": "workspaceWrite"
+  },
+  "activePermissionProfile": null,
+  "unknownFutureField": {
+   "a": 1
+  }
+ },
+ "turn_start_result": {
+  "turn": {
+   "id": "turn-0001",
+   "rootTurnId": "turn-0001",
+   "items": [],
+   "itemsView": "notLoaded",
+   "status": "inProgress",
+   "error": null,
+   "startedAt": 1,
+   "completedAt": null,
+   "durationMs": null
+  }
+ },
+ "notifications": [
+  {
+   "method": "mcpServer/startupStatus/updated",
+   "params": {
+    "threadId": "thread-0001",
+    "name": "orchestra",
+    "environmentId": null,
+    "status": "ready",
+    "durationMs": 5,
+    "error": null,
+    "failureReason": null
+   }
+  },
+  {
+   "method": "thread/status/changed",
+   "params": {
+    "threadId": "thread-0001",
+    "status": {
+     "type": "active",
+     "activeFlags": []
+    }
+   }
+  },
+  {
+   "method": "turn/started",
+   "params": {
+    "threadId": "thread-0001",
+    "turn": {
+     "id": "turn-0001",
+     "rootTurnId": "turn-0001",
+     "items": [],
+     "itemsView": "notLoaded",
+     "status": "inProgress",
+     "error": null,
+     "startedAt": 1,
+     "completedAt": null,
+     "durationMs": null
+    }
+   }
+  },
+  {
+   "method": "item/started",
+   "params": {
+    "item": {
+     "type": "userMessage",
+     "id": "item-user",
+     "clientId": null,
+     "content": [
+      {
+       "type": "text",
+       "text": "Run ping then reply DONE.",
+       "text_elements": []
+      }
+     ]
+    },
+    "threadId": "thread-0001",
+    "turnId": "turn-0001",
+    "startedAtMs": 1
+   }
+  },
+  {
+   "method": "item/completed",
+   "params": {
+    "item": {
+     "type": "userMessage",
+     "id": "item-user",
+     "clientId": null,
+     "content": [
+      {
+       "type": "text",
+       "text": "Run ping then reply DONE.",
+       "text_elements": []
+      }
+     ]
+    },
+    "threadId": "thread-0001",
+    "turnId": "turn-0001",
+    "contentTokenCount": null,
+    "completedAtMs": 1
+   }
+  },
+  {
+   "method": "item/started",
+   "params": {
+    "item": {
+     "type": "commandExecution",
+     "id": "item-cmd",
+     "pluginId": null,
+     "command": "\"powershell.exe\" -Command 'ping -n 2 127.0.0.1'",
+     "cwd": "/work/tree",
+     "processId": "1",
+     "source": "unifiedExecStartup",
+     "status": "inProgress",
+     "commandActions": [
+      {
+       "type": "unknown",
+       "command": "ping -n 2 127.0.0.1"
+      }
+     ],
+     "aggregatedOutput": null,
+     "exitCode": null,
+     "durationMs": null
+    },
+    "threadId": "thread-0001",
+    "turnId": "turn-0001",
+    "startedAtMs": 1
+   }
+  },
+  {
+   "method": "item/commandExecution/outputDelta",
+   "params": {
+    "threadId": "thread-0001",
+    "turnId": "turn-0001",
+    "itemId": "item-cmd",
+    "delta": "Pinging 127.0.0.1\r\n"
+   }
+  },
+  {
+   "method": "thread/tokenUsage/updated",
+   "params": {
+    "threadId": "thread-0001",
+    "turnId": "turn-0001",
+    "tokenUsage": {
+     "total": {
+      "totalTokens": 22115,
+      "inputTokens": 22065,
+      "cachedInputTokens": 0,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 50,
+      "reasoningOutputTokens": 0
+     },
+     "last": {
+      "totalTokens": 22115,
+      "inputTokens": 22065,
+      "cachedInputTokens": 0,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 50,
+      "reasoningOutputTokens": 0
+     },
+     "modelContextWindow": 258400
+    }
+   }
+  },
+  {
+   "method": "account/rateLimits/updated",
+   "params": {
+    "rateLimits": {
+     "limitId": "codex",
+     "limitName": null,
+     "normalModelSlug": null,
+     "primary": {
+      "usedPercent": 3,
+      "windowDurationMins": 300,
+      "resetsAt": 1796708351
+     },
+     "secondary": {
+      "usedPercent": 52,
+      "windowDurationMins": 10080,
+      "resetsAt": 1796920469
+     },
+     "credits": {
+      "hasCredits": false,
+      "unlimited": false,
+      "balance": "0"
+     },
+     "individualLimit": null,
+     "spendControlReached": null,
+     "planType": "plus",
+     "rateLimitReachedType": null
+    }
+   }
+  },
+  {
+   "method": "item/completed",
+   "params": {
+    "item": {
+     "type": "commandExecution",
+     "id": "item-cmd",
+     "pluginId": null,
+     "command": "\"powershell.exe\" -Command 'ping -n 2 127.0.0.1'",
+     "cwd": "/work/tree",
+     "processId": "1",
+     "source": "unifiedExecStartup",
+     "status": "completed",
+     "commandActions": [
+      {
+       "type": "unknown",
+       "command": "ping -n 2 127.0.0.1"
+      }
+     ],
+     "aggregatedOutput": "Reply from 127.0.0.1\r\n",
+     "exitCode": 0,
+     "durationMs": 1100
+    },
+    "threadId": "thread-0001",
+    "turnId": "turn-0001",
+    "contentTokenCount": null,
+    "completedAtMs": 2
+   }
+  },
+  {
+   "method": "thread/tokenUsage/updated",
+   "params": {
+    "threadId": "thread-0001",
+    "turnId": "turn-0001",
+    "tokenUsage": {
+     "total": {
+      "totalTokens": 44365,
+      "inputTokens": 44290,
+      "cachedInputTokens": 0,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 75,
+      "reasoningOutputTokens": 0
+     },
+     "last": {
+      "totalTokens": 22250,
+      "inputTokens": 22225,
+      "cachedInputTokens": 0,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 25,
+      "reasoningOutputTokens": 0
+     },
+     "modelContextWindow": 258400
+    }
+   }
+  },
+  {
+   "method": "account/rateLimits/updated",
+   "params": {
+    "rateLimits": {
+     "limitId": "codex",
+     "limitName": null,
+     "normalModelSlug": null,
+     "primary": {
+      "usedPercent": 3,
+      "windowDurationMins": 300,
+      "resetsAt": 1796708351
+     },
+     "secondary": {
+      "usedPercent": 52,
+      "windowDurationMins": 10080,
+      "resetsAt": 1796920469
+     },
+     "credits": {
+      "hasCredits": false,
+      "unlimited": false,
+      "balance": "0"
+     },
+     "individualLimit": null,
+     "spendControlReached": null,
+     "planType": "plus",
+     "rateLimitReachedType": null
+    }
+   }
+  },
+  {
+   "method": "item/started",
+   "params": {
+    "item": {
+     "type": "agentMessage",
+     "moderation": null,
+     "id": "msg-0001",
+     "text": "",
+     "phase": "final_answer",
+     "memoryCitation": null,
+     "delivery": null,
+     "questions": null,
+     "startedAtMs": 2,
+     "completedAtMs": null
+    },
+    "threadId": "thread-0001",
+    "turnId": "turn-0001",
+    "startedAtMs": 2
+   }
+  },
+  {
+   "method": "item/agentMessage/delta",
+   "params": {
+    "threadId": "thread-0001",
+    "turnId": "turn-0001",
+    "itemId": "msg-0001",
+    "delta": "DONE"
+   }
+  },
+  {
+   "method": "item/agentMessage/delta",
+   "params": {
+    "threadId": "thread-0001",
+    "turnId": "turn-0001",
+    "itemId": "msg-0001",
+    "delta": " BANANA"
+   }
+  },
+  {
+   "method": "item/completed",
+   "params": {
+    "item": {
+     "type": "agentMessage",
+     "moderation": null,
+     "id": "msg-0001",
+     "text": "DONE BANANA",
+     "phase": "final_answer",
+     "memoryCitation": null,
+     "delivery": null,
+     "questions": null,
+     "startedAtMs": 2,
+     "completedAtMs": 3
+    },
+    "threadId": "thread-0001",
+    "turnId": "turn-0001",
+    "contentTokenCount": 4,
+    "completedAtMs": 3
+   }
+  },
+  {
+   "method": "thread/tokenUsage/updated",
+   "params": {
+    "threadId": "thread-0001",
+    "turnId": "turn-0001",
+    "tokenUsage": {
+     "total": {
+      "totalTokens": 66903,
+      "inputTokens": 66821,
+      "cachedInputTokens": 22016,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 82,
+      "reasoningOutputTokens": 0
+     },
+     "last": {
+      "totalTokens": 22538,
+      "inputTokens": 22531,
+      "cachedInputTokens": 22016,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 7,
+      "reasoningOutputTokens": 0
+     },
+     "modelContextWindow": 258400
+    }
+   }
+  },
+  {
+   "method": "account/rateLimits/updated",
+   "params": {
+    "rateLimits": {
+     "limitId": "codex",
+     "limitName": null,
+     "normalModelSlug": null,
+     "primary": {
+      "usedPercent": 4,
+      "windowDurationMins": 300,
+      "resetsAt": 1796708351
+     },
+     "secondary": {
+      "usedPercent": 53,
+      "windowDurationMins": 10080,
+      "resetsAt": 1796920469
+     },
+     "credits": {
+      "hasCredits": false,
+      "unlimited": false,
+      "balance": "0"
+     },
+     "individualLimit": null,
+     "spendControlReached": null,
+     "planType": "plus",
+     "rateLimitReachedType": null
+    }
+   }
+  },
+  {
+   "method": "thread/status/changed",
+   "params": {
+    "threadId": "thread-0001",
+    "status": {
+     "type": "idle"
+    }
+   }
+  },
+  {
+   "method": "turn/completed",
+   "params": {
+    "threadId": "thread-0001",
+    "turn": {
+     "id": "turn-0001",
+     "rootTurnId": "turn-0001",
+     "items": [
+      {
+       "type": "agentMessage",
+       "moderation": null,
+       "id": "msg-0001",
+       "text": "DONE BANANA",
+       "phase": "final_answer",
+       "memoryCitation": null,
+       "delivery": null,
+       "questions": null,
+       "startedAtMs": 2,
+       "completedAtMs": 3
+      }
+     ],
+     "itemsView": "summary",
+     "status": "completed",
+     "error": null,
+     "startedAt": 1,
+     "completedAt": 4,
+     "durationMs": 3000
+    }
+   }
+  }
+ ]
+}

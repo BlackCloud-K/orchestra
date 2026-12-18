@@ -1,0 +1,21 @@
+{
+  "rate_limit": {
+    "code": -32000,
+    "message": "RESOURCE_EXHAUSTED: You have exhausted your capacity on this model. Your quota will reset after 2h"
+  },
+  "rate_limit_dated": {
+    "code": 429,
+    "message": "quota exceeded",
+    "data": {
+      "resets_at": "2026-12-08T07:15:09Z"
+    }
+  },
+  "transient": {
+    "code": -32000,
+    "message": "503 Service Unavailable: the model is overloaded"
+  },
+  "fatal": {
+    "code": -32602,
+    "message": "Invalid params: unknown model"
+  }
+}

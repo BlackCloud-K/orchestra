@@ -1,0 +1,5 @@
+{
+  "code": "illegal_transition",
+  "reason": "approval C-0001.a1 was already closed as expired",
+  "hint": "Each approval takes one answer; a later one changes nothing"
+}

@@ -1,0 +1,23 @@
+{
+  "session_load": {},
+  "recalled_turn": {
+    "updates": [
+      {
+        "sessionId": "$SID",
+        "update": {
+          "sessionUpdate": "agent_message_chunk",
+          "content": {"type": "text", "text": "MANGO\n"}
+        }
+      }
+    ],
+    "result": {
+      "stopReason": "end_turn",
+      "usage": {
+        "inputTokens": 500,
+        "outputTokens": 1,
+        "cachedReadTokens": 9000,
+        "totalTokens": 9501
+      }
+    }
+  }
+}

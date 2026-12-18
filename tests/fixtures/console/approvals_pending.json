@@ -1,0 +1,30 @@
+[
+  {
+    "approval": "C-0001.a1",
+    "binding": {
+      "conversation": "C-0001",
+      "member": "C-0001.m1",
+      "generation": 2,
+      "turn": "C-0001.t5"
+    },
+    "prompt": {
+      "kind": "command",
+      "title": "运行命令",
+      "detail": "git status",
+      "options": [
+        {
+          "id": "allow_once",
+          "label": "允许一次",
+          "allow": true
+        },
+        {
+          "id": "deny",
+          "label": "拒绝",
+          "allow": false
+        }
+      ]
+    },
+    "opened_at": "2026-12-14T09:00:00Z",
+    "expires_at": "2026-12-14T09:30:00Z"
+  }
+]
