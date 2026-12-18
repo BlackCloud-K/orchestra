@@ -314,7 +314,8 @@ async def test_the_ask_flow_runs_on_the_personal_kernel_alone(
         streamed = await stream_text(client, "ask.finished")
         listed = (await client.get("/asks")).json()["items"]
         assert {i["id"] for i in listed} >= {item["id"]}
-        assert (await client.get("/service")).json()["running"] in ([], [quick.json()["items"][0]])
+        running = (await client.get("/service")).json()["running"]  # the quick one may be done
+        assert [i["id"] for i in running] in ([], [quick.json()["items"][0]["id"]])
     assert hits == []
     assert SENTINEL not in events
     assert SENTINEL not in streamed

@@ -115,9 +115,10 @@ async def wait_verified(client: httpx.AsyncClient, task: str) -> TaskDetail:
 
 
 async def event_types(client: httpx.AsyncClient) -> list[str]:
+    """Without the quota readings a service takes by itself soon after it starts."""
     result = await client.get("/events")
     assert result.status_code == 200, result.text
-    return [event["type"] for event in result.json()]
+    return [event["type"] for event in result.json() if event["type"] != "quota.snapshot"]
 
 
 async def test_stopping_the_personal_service_leaves_the_project_work_running(world: World) -> None:

@@ -48,11 +48,18 @@ def test_token_file_is_private_on_posix(tmp_path: Path) -> None:
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="Windows ACLs")
-def test_token_file_acl_drops_inherited_entries_on_windows(tmp_path: Path) -> None:
+@pytest.mark.parametrize("own_entry", [False, True])
+def test_token_file_acl_keeps_only_the_current_user_on_windows(
+    tmp_path: Path, own_entry: bool
+) -> None:
     path = tmp_path / "secret"
     path.write_text("x", encoding="utf-8")
-    restrict_to_current_user(path)
     icacls = Path(os.environ["SYSTEMROOT"]) / "System32" / "icacls.exe"
+    if own_entry:  # set on the file itself, not inherited: Everyone may read
+        subprocess.run(  # noqa: S603 - fixed arguments
+            [str(icacls), str(path), "/grant", "*S-1-1-0:(R)"], capture_output=True, check=True
+        )
+    restrict_to_current_user(path)
     out = subprocess.run(  # noqa: S603 - fixed arguments
         [str(icacls), str(path)], capture_output=True, check=True
     ).stdout.decode("utf-8", errors="replace")

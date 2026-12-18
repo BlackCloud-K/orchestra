@@ -121,7 +121,10 @@ def configure_kernel_logging(
 
 
 def restrict_to_current_user(path: Path) -> None:
-    """Make ``path`` readable and writable by the current user only (best effort)."""
+    """Make ``path`` readable and writable by the current user only (best effort).
+
+    On Windows ``/inheritance:r`` drops inherited entries only, so ``/reset`` first removes the
+    ones set on the file itself (T-199)."""
     if sys.platform != "win32":
         path.chmod(0o600)
         return
@@ -130,12 +133,13 @@ def restrict_to_current_user(path: Path) -> None:
     account = domain + "\\" + user if domain and user else user
     icacls = Path(os.environ.get("SYSTEMROOT", r"C:\Windows")) / "System32" / "icacls.exe"
     try:
-        subprocess.run(  # noqa: S603 - fixed argument list, no shell
-            [str(icacls), str(path), "/inheritance:r", "/grant:r", f"{account}:(F)"],
-            check=True,
-            capture_output=True,
-            creationflags=NO_WINDOW,
-        )
+        for change in (("/reset",), ("/inheritance:r", "/grant:r", f"{account}:(F)")):
+            subprocess.run(  # noqa: S603 - fixed argument list, no shell
+                [str(icacls), str(path), *change],
+                check=True,
+                capture_output=True,
+                creationflags=NO_WINDOW,
+            )
     except (OSError, subprocess.CalledProcessError):
         log.warning(
             "could not restrict %s to the current user with icacls; check its permissions", path

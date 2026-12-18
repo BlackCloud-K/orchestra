@@ -1170,7 +1170,7 @@ cost_estimates:                    # [占 5 小时窗口 %, 占周窗口 %]；�
 
 | 威胁 | 措施 |
 |---|---|
-| 未认证的程序或网页调用内核 API | 只监听 127.0.0.1；令牌放在请求头而非 Cookie（防跨站请求伪造）；校验 Host 头只接受 `127.0.0.1:<端口>` / `localhost:<端口>`（防 DNS 重绑定）；令牌文件仅当前用户可读写（POSIX 设权限 `0600`，Windows 用 `icacls` 去掉继承并仅授权当前用户） |
+| 未认证的程序或网页调用内核 API | 只监听 127.0.0.1；令牌放在请求头而非 Cookie（防跨站请求伪造）；校验 Host 头只接受 `127.0.0.1:<端口>` / `localhost:<端口>`（防 DNS 重绑定）；令牌文件仅当前用户可读写（POSIX 设权限 `0600`，Windows 用 `icacls` 先 `/reset` 清掉文件自身的条目，再去掉继承并仅授权当前用户） |
 | 模型输出注入脚本 | DOMPurify 净化；图片只能引用 `.orchestra/` 下的文件 |
 | 工程执行者越界 | 保留工作区隔离、推送拦截和路径检查。Codex 可写根、受保护路径及命令网络按有效策略核验。Claude 和 agy 的工作目录不构成操作系统隔离。D2 单独验证各家后台权限 |
 | 密钥泄露 | 工程执行者用子进程环境白名单；个人接手方按 NFR-11 只清理父 Agent 会话标识、专属授权与 Orchestra 内部身份变量，不读取或记录变量值；日志和事件写入前做密钥模式扫描并打码 |
@@ -1661,6 +1661,8 @@ console:
 **成员记录里的名字（T-195）。** `delivery.author_label(author, names)` 与 `history.py` 共用：成员写成 `显示名（编号）`，用户与 Orchestra 不变，未知编号只写编号。`TurnRunner` 每次投递用 `member_names` 从会话全部成员（含已移除）构造名字表，传给 `DeliveryBuilder`（端口新增可选参数 `names`）和 `render_history`。
 
 **发布审核后的加固（T-197）。** `export_public.py` 在 `select` 之前调用 `check_clean`：`git status --porcelain --untracked-files=no` 非空就报错退出，导出内容因此总对应一个提交。CI 与 Release 的第三方 Action 固定到提交 SHA。Release 的校验步骤除版本与标签一致外，还要求 `src/orchestra/console/static/` 下每个文件都在 wheel 里，且 `app.html` 的每个引用都是本地相对路径并能在 wheel 中找到。KaTeX 字体按 OFL-1.1 单独声明，许可全文在 `licenses/`，经 `license-files` 进入 wheel 的 dist-info 和 sdist。
+
+**公开 CI 暴露的问题（T-198、T-199）。** GitHub 的 Windows 机器与本机有三处差别：typer 在 GitHub Actions 上强制给帮助文字上色，测试用 `support.plain` 去色后再比较；机器慢，个人服务启动后自行读取的 `quota.snapshot` 和尚未结束的请求会被测试看到，断言改为不依赖它们是否已经发生；临时目录的权限条目不带继承标记，`/inheritance:r` 去不掉。最后一项是产品缺口：`restrict_to_current_user` 原来会留下直接设在文件上的条目，现在先 `/reset` 再授权。
 
 ### 13.9 真机门槛（全部未验证）
 
